@@ -514,4 +514,29 @@ struct FunctionsClientTests {
     } catch FunctionsError.relayError {
     }
   }
+
+  func testInvokeWithStreamedResponseInvalidatesSession() async throws {
+    Mock(
+      url: url.appendingPathComponent("stream"),
+      statusCode: 200,
+      data: [.post: Data("hello world".utf8)]
+    )
+    .register()
+
+    weak var weakDelegate: StreamResponseDelegate?
+
+    do {
+      let (stream, delegate) = sut.streamResponse("stream", options: .init())
+      weakDelegate = delegate
+      for try await _ in stream {}
+    }
+
+    // URLSession releases its delegate asynchronously after invalidation.
+    let deadline = Date().addingTimeInterval(5)
+    while weakDelegate != nil, Date() < deadline {
+      try await Task.sleep(nanoseconds: 10_000_000)
+    }
+
+    XCTAssertNil(weakDelegate, "URLSession was not invalidated; its delegate leaked")
+  }
 }
