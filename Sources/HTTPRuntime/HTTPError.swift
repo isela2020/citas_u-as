@@ -26,14 +26,16 @@ package protocol APIError: Error, Sendable, Decodable {}
 
 extension HTTPResponse {
   /// Validates the status code, decoding a modeled error when the status
-  /// matches one of the provided error types.
+  /// matches one of the provided error types. A status with no matching
+  /// entry surfaces as ``HTTPError/unexpectedResponse``.
   package func checkStatus(
-    errorTypes: [Int: any APIError.Type],
-    catchAll defaultError: any APIError.Type
+    errorTypes: [Int: any APIError.Type]
   ) throws {
     guard !head.isSuccess else { return }
 
-    let errorType = errorTypes[head.status] ?? defaultError
+    guard let errorType = errorTypes[head.status] else {
+      throw HTTPError.unexpectedResponse(response: self)
+    }
 
     let decodedError: any APIError
     do {
