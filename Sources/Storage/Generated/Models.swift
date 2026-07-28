@@ -228,6 +228,24 @@ internal enum StorageBackendAPI {
     }
   }
 
+  internal struct GetVectorBucketResponse: Codable, Sendable, Hashable {
+    internal var vectorBucket: VectorBucketSchema
+
+    enum CodingKeys: String, CodingKey {
+      case vectorBucket = "vectorBucket"
+    }
+  }
+
+  internal struct ListVectorBucketsResponse: Codable, Sendable, Hashable {
+    internal var nextToken: String?
+    internal var vectorBuckets: [VectorBucketSchema]
+
+    enum CodingKeys: String, CodingKey {
+      case nextToken = "nextToken"
+      case vectorBuckets = "vectorBuckets"
+    }
+  }
+
   internal struct ObjectCopyRequestBody: Codable, Sendable, Hashable {
     internal var bucketId: String
     internal var copyMetadata: Bool?
@@ -681,6 +699,52 @@ internal enum StorageBackendAPI {
     case cover = "cover"
     case contain = "contain"
     case fill = "fill"
+  }
+
+  internal struct VectorBucketCreateRequestBody: Codable, Sendable, Hashable {
+    internal var vectorBucketName: String
+
+    enum CodingKeys: String, CodingKey {
+      case vectorBucketName = "vectorBucketName"
+    }
+  }
+
+  internal struct VectorBucketDeleteRequestBody: Codable, Sendable, Hashable {
+    internal var vectorBucketName: String
+
+    enum CodingKeys: String, CodingKey {
+      case vectorBucketName = "vectorBucketName"
+    }
+  }
+
+  internal struct VectorBucketGetRequestBody: Codable, Sendable, Hashable {
+    internal var vectorBucketName: String
+
+    enum CodingKeys: String, CodingKey {
+      case vectorBucketName = "vectorBucketName"
+    }
+  }
+
+  internal struct VectorBucketListRequestBody: Codable, Sendable, Hashable {
+    internal var maxResults: Double?
+    internal var nextToken: String?
+    internal var prefix: String?
+
+    enum CodingKeys: String, CodingKey {
+      case maxResults = "maxResults"
+      case nextToken = "nextToken"
+      case prefix = "prefix"
+    }
+  }
+
+  internal struct VectorBucketSchema: Codable, Sendable, Hashable {
+    internal var creationTime: Int?
+    internal var vectorBucketName: String
+
+    enum CodingKeys: String, CodingKey {
+      case creationTime = "creationTime"
+      case vectorBucketName = "vectorBucketName"
+    }
   }
 
 }

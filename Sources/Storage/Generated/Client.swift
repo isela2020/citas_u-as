@@ -723,5 +723,47 @@ extension StorageBackendAPI {
       let response = try await transport.send(try builder.build())
       try response.checkStatus(errorTypes: [:])
     }
+
+    internal func vectorBucketCreate(payload: VectorBucketCreateRequestBody) async throws {
+      var builder = HTTPRequestBuilder(
+        method: .post, baseURL: baseURL, path: "/vector/CreateVectorBucket")
+      builder.setHeader("Content-Type", "application/json")
+      builder.setBody(.data(try JSONCoding.encoder.encode(payload)))
+      let response = try await transport.send(try builder.build())
+      try response.checkStatus(errorTypes: [403: ErrorSchema.self])
+    }
+
+    internal func vectorBucketDelete(payload: VectorBucketDeleteRequestBody) async throws {
+      var builder = HTTPRequestBuilder(
+        method: .post, baseURL: baseURL, path: "/vector/DeleteVectorBucket")
+      builder.setHeader("Content-Type", "application/json")
+      builder.setBody(.data(try JSONCoding.encoder.encode(payload)))
+      let response = try await transport.send(try builder.build())
+      try response.checkStatus(errorTypes: [403: ErrorSchema.self])
+    }
+
+    internal func vectorBucketGet(payload: VectorBucketGetRequestBody) async throws
+      -> GetVectorBucketResponse
+    {
+      var builder = HTTPRequestBuilder(
+        method: .post, baseURL: baseURL, path: "/vector/GetVectorBucket")
+      builder.setHeader("Content-Type", "application/json")
+      builder.setBody(.data(try JSONCoding.encoder.encode(payload)))
+      let response = try await transport.send(try builder.build())
+      try response.checkStatus(errorTypes: [403: ErrorSchema.self])
+      return try JSONCoding.decoder.decode(GetVectorBucketResponse.self, from: response.body)
+    }
+
+    internal func vectorBucketList(payload: VectorBucketListRequestBody) async throws
+      -> ListVectorBucketsResponse
+    {
+      var builder = HTTPRequestBuilder(
+        method: .post, baseURL: baseURL, path: "/vector/ListVectorBuckets")
+      builder.setHeader("Content-Type", "application/json")
+      builder.setBody(.data(try JSONCoding.encoder.encode(payload)))
+      let response = try await transport.send(try builder.build())
+      try response.checkStatus(errorTypes: [403: ErrorSchema.self])
+      return try JSONCoding.decoder.decode(ListVectorBucketsResponse.self, from: response.body)
+    }
   }
 }
