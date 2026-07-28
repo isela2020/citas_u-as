@@ -211,6 +211,7 @@ let package = Package(
         "Mocker",
         "TestHelpers",
         "Storage",
+        "HTTPRuntimeTestHelpers",
       ],
       resources: [
         .copy("sadcat.jpg"),
