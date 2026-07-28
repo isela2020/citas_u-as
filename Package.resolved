@@ -1,5 +1,5 @@
 {
-  "originHash" : "3f16822b6afc54c590b5634cbc08ffccb8b7bebd91e2f438618bea6e9ca65076",
+  "originHash" : "c72c9141339189e0a51b3d50db0441ee50b6247cec6d85771bf7341ecd1d8670",
   "pins" : [
     {
       "identity" : "cryptoswift",
@@ -105,8 +105,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pointfreeco/xctest-dynamic-overlay",
       "state" : {
-        "revision" : "401bf70d95bfe8db2a1dc619f9e175a85c089321",
-        "version" : "1.10.1"
+        "revision" : "8f6abcf4c8950e2679d5b2fee4ca284fd7c34886",
+        "version" : "1.11.0"
       }
     }
   ],
